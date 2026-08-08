@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Fadli — System Administrator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F1720;
+    --bg-raise: #141F29;
+    --surface: #17212C;
+    --surface-2: #1C2733;
+    --border: #24313D;
+    --border-soft: #1E2830;
+    --text: #E8EDF2;
+    --text-dim: #9AA7B4;
+    --text-faint: #64707C;
+    --accent: #4FD1C5;
+    --accent-dim: #2B8F86;
+    --warn: #F0A868;
+    --danger: #E8697A;
+    --font-display: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before{
+    content:"";
+    position: fixed; inset:0;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 0;
+  }
+  a{ color: inherit; }
+  .wrap{ max-width: 1000px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+  .mono{ font-family: var(--font-mono); }
+
+  ::selection{ background: var(--accent); color: #0F1720; }
+
+  @media (prefers-reduced-motion: no-preference){
+    .fade-up{
+      animation: fadeUp 0.7s cubic-bezier(.2,.7,.3,1) both;
+    }
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(14px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+  }
+
+  /* ---------- status dot ---------- */
+  .dot{
+    width:7px; height:7px; border-radius:50%;
+    background: var(--accent);
+    display:inline-block;
+    flex-shrink:0;
+    box-shadow: 0 0 0 0 rgba(79,209,197,0.6);
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .dot.pulse{ animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse{
+      0%{ box-shadow: 0 0 0 0 rgba(79,209,197,0.45); }
+      70%{ box-shadow: 0 0 0 7px rgba(79,209,197,0); }
+      100%{ box-shadow: 0 0 0 0 rgba(79,209,197,0); }
+    }
+  }
+  .dot.warn{ background: var(--warn); box-shadow:none; }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom: 1px solid var(--border);
+    background: rgba(15,23,32,0.85);
+    backdrop-filter: blur(6px);
+    position: sticky; top:0; z-index: 10;
+  }
+  .topbar-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 14px 28px;
+    max-width: 1000px; margin:0 auto;
+  }
+  .brand{ font-family: var(--font-mono); font-size:14px; font-weight:600; letter-spacing:0.02em; }
+  .brand span{ color: var(--accent); }
+  .topnav{ display:flex; gap:24px; font-family: var(--font-mono); font-size:12.5px; color: var(--text-dim); }
+  .topnav a{ text-decoration:none; }
+  .topnav a:hover{ color: var(--accent); }
+  @media (max-width: 640px){ .topnav{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{ padding: 76px 0 40px; }
+  .eyebrow{
+    font-family: var(--font-mono); font-size:12.5px; color: var(--accent);
+    display:flex; align-items:center; gap:8px; margin-bottom:20px;
+    letter-spacing: 0.03em;
+  }
+  h1{
+    font-size: clamp(36px, 6vw, 58px);
+    font-weight:700; letter-spacing:-0.02em; line-height:1.05;
+    margin-bottom: 14px;
+  }
+  h1 .accent{ color: var(--accent); }
+  .role-line{
+    font-family: var(--font-mono); font-size: 16px; color: var(--text-dim);
+    margin-bottom: 24px;
+  }
+  .hero-desc{
+    max-width: 620px; color: var(--text-dim); font-size:16px; margin-bottom: 34px;
+  }
+  .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 56px; }
+  .btn{
+    font-family: var(--font-mono); font-size:13px; padding: 11px 18px;
+    border-radius: 4px; text-decoration:none; border:1px solid var(--border);
+    display:inline-flex; align-items:center; gap:8px; transition: all .15s ease;
+  }
+  .btn-primary{ background: var(--accent); color:#0B1319; border-color: var(--accent); font-weight:600; }
+  .btn-primary:hover{ background:#63dcd1; }
+  .btn-ghost{ color: var(--text-dim); }
+  .btn-ghost:hover{ border-color: var(--accent); color: var(--accent); }
+
+  /* status strip */
+  .statusbar{
+    display:grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border); border-radius: 6px; overflow:hidden;
+    background: var(--surface);
+  }
+  .stat{ padding: 18px 20px; border-right: 1px solid var(--border); }
+  .stat:last-child{ border-right:none; }
+  .stat-label{ font-family: var(--font-mono); font-size:11px; color: var(--text-faint); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px; }
+  .stat-value{ font-family: var(--font-mono); font-size:24px; font-weight:600; color: var(--text); }
+  .stat-value .unit{ font-size:13px; color: var(--text-dim); font-weight:400; margin-left:2px; }
+  @media (max-width: 640px){
+    .statusbar{ grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2){ border-right:none; }
+  }
+
+  /* ---------- section shell ---------- */
+  section{ padding: 64px 0; border-top: 1px solid var(--border); }
+  .section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom: 34px; }
+  .section-tag{ font-family: var(--font-mono); font-size:12px; color: var(--accent); white-space:nowrap; }
+  .section-title{ font-size: 26px; font-weight:700; letter-spacing:-0.01em; }
+  .section-line{ flex:1; height:1px; background: var(--border); }
+
+  /* ---------- about ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+  @media (max-width: 760px){ .about-grid{ grid-template-columns: 1fr; } }
+  .about-text p{ color: var(--text-dim); margin-bottom: 16px; font-size:15.5px; }
+  .about-text strong{ color: var(--text); font-weight:600; }
+
+  .topo{
+    border:1px solid var(--border); border-radius:8px; background: var(--surface);
+    padding:22px; font-family: var(--font-mono); font-size:12.5px;
+  }
+  .topo-title{ color: var(--text-faint); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:16px; }
+  .topo-row{ display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom: 1px dashed var(--border-soft); color: var(--text-dim); }
+  .topo-row:last-child{ border-bottom:none; }
+  .topo-row .label{ color: var(--text); }
+  .topo-row .meta{ margin-left:auto; color: var(--text-faint); }
+
+  /* ---------- experience (log style) ---------- */
+  .job{ position: relative; padding-left: 26px; margin-bottom: 44px; }
+  .job:last-child{ margin-bottom:0; }
+  .job::before{
+    content:""; position:absolute; left:0; top:6px; bottom:-44px; width:1px; background: var(--border);
+  }
+  .job:last-child::before{ display:none; }
+  .job::after{
+    content:""; position:absolute; left:-4px; top:4px; width:9px; height:9px; border-radius:50%;
+    background: var(--bg); border:2px solid var(--accent);
+  }
+  .job-head{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:4px; }
+  .job-title{ font-size:18px; font-weight:600; }
+  .job-date{ font-family: var(--font-mono); font-size:12.5px; color: var(--text-faint); }
+  .job-org{ font-family: var(--font-mono); font-size:13px; color: var(--accent); margin-bottom:14px; }
+  .job-list{ list-style:none; }
+  .job-list li{ color: var(--text-dim); font-size:14.5px; padding: 5px 0 5px 20px; position:relative; }
+  .job-list li::before{ content:"›"; position:absolute; left:0; color: var(--text-faint); font-family: var(--font-mono); }
+
+  /* ---------- projects ---------- */
+  .proj-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:16px; }
+  @media (max-width: 700px){ .proj-grid{ grid-template-columns: 1fr; } }
+  .proj-card{
+    border:1px solid var(--border); border-radius:8px; padding:20px;
+    background: var(--surface); transition: border-color .15s ease, transform .15s ease;
+  }
+  .proj-card:hover{ border-color: var(--accent-dim); transform: translateY(-2px); }
+  .proj-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px; }
+  .proj-name{ font-weight:600; font-size:15.5px; }
+  .proj-tag{ font-family: var(--font-mono); font-size:10.5px; color: var(--warn); border:1px solid rgba(240,168,104,0.35); padding:2px 7px; border-radius:20px; white-space:nowrap; }
+  .proj-tag.security{ color:var(--danger); border-color: rgba(232,105,122,0.35); }
+  .proj-desc{ color: var(--text-dim); font-size:14px; margin-bottom:14px; }
+  .proj-stack{ font-family: var(--font-mono); font-size:11.5px; color: var(--text-faint); display:flex; flex-wrap:wrap; gap:6px; }
+  .proj-stack span{ border:1px solid var(--border); border-radius:4px; padding:2px 7px; }
+  .proj-link{ display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-family: var(--font-mono); font-size:12.5px; color: var(--accent); text-decoration:none; }
+  .proj-link:hover{ text-decoration:underline; }
+
+  /* ---------- skills ---------- */
+  .skill-groups{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 26px 30px; }
+  @media (max-width: 760px){ .skill-groups{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px){ .skill-groups{ grid-template-columns: 1fr; } }
+  .skill-group-title{ font-family: var(--font-mono); font-size:12px; color: var(--text-faint); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; }
+  .skill-item{ display:flex; align-items:center; gap:9px; padding:6px 0; font-size:14px; color: var(--text-dim); }
+
+  /* ---------- education ---------- */
+  .edu-card{ border:1px solid var(--border); border-radius:8px; padding:22px; background: var(--surface); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  .edu-name{ font-weight:600; font-size:16px; margin-bottom:4px; }
+  .edu-org{ font-family: var(--font-mono); font-size:13px; color: var(--text-dim); }
+  .edu-gpa{ font-family: var(--font-mono); font-size:13px; color: var(--accent); text-align:right; }
+  .edu-date{ font-family: var(--font-mono); font-size:12px; color: var(--text-faint); }
+
+  /* ---------- contact/footer ---------- */
+  footer{ padding: 60px 0 50px; border-top:1px solid var(--border); }
+  .contact-box{
+    border:1px solid var(--border); border-radius:10px; padding: 34px;
+    background: linear-gradient(180deg, var(--surface), var(--bg-raise));
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;
+  }
+  .contact-box h2{ font-size:24px; margin-bottom:8px; }
+  .contact-box p{ color: var(--text-dim); font-family: var(--font-mono); font-size:13px; }
+  .contact-links{ display:flex; gap:10px; flex-wrap:wrap; }
+  .footnote{ text-align:center; margin-top:32px; font-family: var(--font-mono); font-size:11.5px; color: var(--text-faint); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">fadli<span>@</span>ops</div>
+    <nav class="topnav">
+      <a href="#about">about</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="eyebrow fade-up"><span class="dot pulse"></span> STATUS: OPERATIONAL — accepting new opportunities</div>
+    <h1 class="fade-up" style="animation-delay:.05s">Ahmad Fadli<br><span class="accent">keeps infrastructure online.</span></h1>
+    <div class="role-line fade-up" style="animation-delay:.1s">System Administrator — Universitas Sains Indonesia</div>
+    <p class="hero-desc fade-up" style="animation-delay:.15s">
+      I run the servers, networks, and platforms behind a 1,000+ user campus —
+      on-premise, dedicated, and GCP cloud — and I'm the one who gets paged
+      when something goes down. Currently building toward DevOps: automation,
+      containers, and infrastructure as code.
+    </p>
+    <div class="hero-actions fade-up" style="animation-delay:.2s">
+      <a class="btn btn-primary" href="mailto:ahmadfadli08072003@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="https://github.com/Ahmadfadli36" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/a-fadli-88890028b" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+
+    <div class="statusbar fade-up" style="animation-delay:.25s">
+      <div class="stat">
+        <div class="stat-label">Users served</div>
+        <div class="stat-value">1,000<span class="unit">+</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Campus sites</div>
+        <div class="stat-value">2<span class="unit">locations</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Incident response</div>
+        <div class="stat-value">1<span class="unit">breach remediated</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Server layers</div>
+        <div class="stat-value">3<span class="unit">on-prem/ded/cloud</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head">
+      <span class="section-tag">01 · whoami</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I manage <strong>on-premise, dedicated, and Google Cloud Platform</strong> infrastructure for Universitas Sains Indonesia — everything from the Ubuntu/Nginx stack running the Moodle LMS to the MikroTik and UniFi routers connecting two campus sites.</p>
+        <p>Day to day that means <strong>full-access server administration</strong>, reverse proxy setup to stretch a limited pool of public IPs, Zabbix monitoring so I know about problems before users report them, and locking things down — including remediating a real intrusion on a production server.</p>
+        <p>I'm a CS graduate (GPA 3.75) working through a structured six-phase DevOps roadmap — Linux and networking are done, Docker is in progress — with the goal of moving from keeping systems alive to automating how they're built.</p>
+      </div>
+      <div class="topo">
+        <div class="topo-title">// infrastructure map</div>
+        <div class="topo-row"><span class="dot pulse"></span><span class="label">Campus Site A</span><span class="meta mono">MikroTik + UDM</span></div>
+        <div class="topo-row"><span class="dot pulse"></span><span class="label">Campus Site B</span><span class="meta mono">MikroTik + UDM</span></div>
+        <div class="topo-row"><span class="dot pulse"></span><span class="label">Reverse Proxy</span><span class="meta mono">Nginx</span></div>
+        <div class="topo-row"><span class="dot pulse"></span><span class="label">On-Premise Servers</span><span class="meta mono">Ubuntu</span></div>
+        <div class="topo-row"><span class="dot pulse"></span><span class="label">Dedicated Servers</span><span class="meta mono">Ubuntu</span></div>
+        <div class="topo-row"><span class="dot pulse"></span><span class="label">GCP Cloud</span><span class="meta mono">brave-sonar-460600</span></div>
+        <div class="topo-row"><span class="dot"></span><span class="label">Monitoring</span><span class="meta mono">Zabbix</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head">
+      <span class="section-tag">02 · journalctl -u career</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-title">System Administrator</div>
+        <div class="job-date">Nov 2025 — Present</div>
+      </div>
+      <div class="job-org">Universitas Sains Indonesia · Cibitung, Bekasi</div>
+      <ul class="job-list">
+        <li>Administer on-premise, dedicated, and GCP cloud servers with full access for configuration, maintenance, and security</li>
+        <li>Manage multi-site network across 2 campuses (MikroTik, UniFi Dream Machine) and reverse proxy for public IP efficiency</li>
+        <li>Monitor infrastructure health with Zabbix and resolve incidents before they become outages</li>
+        <li>Detected and remediated an active server compromise — reverse shell, SSH backdoor, and cron persistence</li>
+        <li>Run Moodle LMS, osTicket helpdesk, and academic system integrations (SIAKAD, PDDikti Feeder) end to end</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-title">IT Helpdesk — LMS</div>
+        <div class="job-date">May 2025 — Nov 2025</div>
+      </div>
+      <div class="job-org">Universitas Sains Indonesia · Cibitung, Bekasi</div>
+      <ul class="job-list">
+        <li>Owned LMS accounts, integrations, and uptime for lecturers, students, and staff</li>
+        <li>Ran training sessions and webinars to drive LMS adoption across the institution</li>
+        <li>Handled first-line server and application troubleshooting on Linux Ubuntu</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-title">Intern — Academic Administration</div>
+        <div class="job-date">Feb 2024 — Jan 2025</div>
+      </div>
+      <div class="job-org">Universitas Mercu Buana · Kembangan, West Jakarta</div>
+      <ul class="job-list">
+        <li>Maintained academic databases and lecturer research/publication records</li>
+        <li>Managed copyright registration administration for academic publications</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head">
+      <span class="section-tag">03 · projects</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-name">Production Incident Response</div>
+          <div class="proj-tag security">security</div>
+        </div>
+        <div class="proj-desc">Investigated and remediated a confirmed compromise on a production GCP server — reverse shell, SSH backdoor, cron persistence, and webshells — then hardened access and rotated credentials.</div>
+        <div class="proj-stack"><span>GCP</span><span>Linux</span><span>Incident Response</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-name">theme_usi</div>
+          <div class="proj-tag">platform</div>
+        </div>
+        <div class="proj-desc">Custom Moodle child theme for USI's Boost theme with DOM/SCSS/JS customization, shipped through a Git-based deployment workflow across multiple servers.</div>
+        <div class="proj-stack"><span>Moodle</span><span>SCSS</span><span>Git</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-name">disk-monitor-bot</div>
+          <div class="proj-tag">automation</div>
+        </div>
+        <div class="proj-desc">Telegram bot that watches disk usage on a dev server and sends cron-scheduled alerts before storage becomes a problem.</div>
+        <div class="proj-stack"><span>Python</span><span>Cron</span><span>Telegram API</span></div>
+        <a class="proj-link" href="https://github.com/Ahmadfadli36/disk-monitor-bot" target="_blank" rel="noopener">View repo ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-name">poo-discord-bot</div>
+          <div class="proj-tag">automation</div>
+        </div>
+        <div class="proj-desc">AI-powered Discord bot built on discord.py with the Groq API (Llama models) for chat and Pollinations AI for on-demand image generation.</div>
+        <div class="proj-stack"><span>Python</span><span>discord.py</span><span>Groq API</span></div>
+        <a class="proj-link" href="https://github.com/Ahmadfadli36/poo-discord-bot" target="_blank" rel="noopener">View repo ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-name">osTicket Helpdesk Rollout</div>
+          <div class="proj-tag">platform</div>
+        </div>
+        <div class="proj-desc">Deployed osTicket v1.18.3 for USI's IT helpdesk — SMTP/IMAP setup, department structure, SLA plans, and custom front-end theming for client-facing pages.</div>
+        <div class="proj-stack"><span>osTicket</span><span>Nginx</span><span>PHP-FPM</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-name">Centralized Auth with OpenLDAP</div>
+          <div class="proj-tag">infrastructure</div>
+        </div>
+        <div class="proj-desc">Stood up OpenLDAP on the dev environment as the foundation for single sign-on across Moodle, osTicket, and SIAKAD.</div>
+        <div class="proj-stack"><span>OpenLDAP</span><span>Linux</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head">
+      <span class="section-tag">04 · systemctl status skills</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="skill-groups">
+      <div>
+        <div class="skill-group-title">Server &amp; OS</div>
+        <div class="skill-item"><span class="dot"></span>Ubuntu Server (Linux)</div>
+        <div class="skill-item"><span class="dot"></span>Nginx</div>
+        <div class="skill-item"><span class="dot"></span>PHP-FPM (multi-version)</div>
+        <div class="skill-item"><span class="dot"></span>MariaDB / MySQL</div>
+        <div class="skill-item"><span class="dot"></span>Docker</div>
+        <div class="skill-item"><span class="dot"></span>OpenLDAP / KeyCloak</div>
+      </div>
+      <div>
+        <div class="skill-group-title">Cloud &amp; Network</div>
+        <div class="skill-item"><span class="dot"></span>Google Cloud Platform</div>
+        <div class="skill-item"><span class="dot"></span>On-premise &amp; dedicated servers</div>
+        <div class="skill-item"><span class="dot"></span>Reverse proxy</div>
+        <div class="skill-item"><span class="dot"></span>MikroTik / UniFi (UDM)</div>
+        <div class="skill-item"><span class="dot"></span>Domain, DNS &amp; SSL/TLS</div>
+        <div class="skill-item"><span class="dot"></span>Zabbix monitoring</div>
+      </div>
+      <div>
+        <div class="skill-group-title">Platforms &amp; Dev</div>
+        <div class="skill-item"><span class="dot"></span>Moodle LMS</div>
+        <div class="skill-item"><span class="dot"></span>osTicket</div>
+        <div class="skill-item"><span class="dot"></span>SIAKAD / PDDikti Feeder</div>
+        <div class="skill-item"><span class="dot"></span>Git</div>
+        <div class="skill-item"><span class="dot"></span>PHP, Python, JavaScript</div>
+        <div class="skill-item"><span class="dot"></span>Laravel &amp; React (basic)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head">
+      <span class="section-tag">05 · education</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-name">Bachelor's Degree — Computer Science</div>
+        <div class="edu-org">Universitas Mercu Buana · West Jakarta</div>
+      </div>
+      <div>
+        <div class="edu-gpa">GPA 3.75 / 4.00</div>
+        <div class="edu-date">Sep 2021 — Jan 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer id="contact">
+    <div class="contact-box">
+      <div>
+        <h2>Let's fix something, or build something.</h2>
+        <p>ahmadfadli08072003@gmail.com · +62 858-1109-4631</p>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:ahmadfadli08072003@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/a-fadli-88890028b" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/Ahmadfadli36" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="footnote">Kembangan, Jakarta Barat, DKI Jakarta — built &amp; maintained by Ahmad Fadli</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
