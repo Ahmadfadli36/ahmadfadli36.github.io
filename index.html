@@ -257,9 +257,9 @@
     <div class="role-line fade-up" style="animation-delay:.1s">System Administrator — Universitas Sains Indonesia</div>
     <p class="hero-desc fade-up" style="animation-delay:.15s">
       I run the servers, networks, and platforms behind a 1,000+ user campus —
-      on-premise, dedicated, and GCP cloud — and I'm the one who gets paged
-      when something goes down. Currently building toward DevOps: automation,
-      containers, and infrastructure as code.
+      Proxmox virtualization, dedicated hosting, and GCP cloud — and I'm the one
+      who gets paged when something goes down. Currently building toward DevOps:
+      automation, containers, and infrastructure as code.
     </p>
     <div class="hero-actions fade-up" style="animation-delay:.2s">
       <a class="btn btn-primary" href="mailto:ahmadfadli08072003@gmail.com">Get in touch</a>
@@ -278,7 +278,7 @@
       </div>
       <div class="stat">
         <div class="stat-label">Incident response</div>
-        <div class="stat-value">1<span class="unit">breach remediated</span></div>
+        <div class="stat-value">4<span class="unit">compromises handled</span></div>
       </div>
       <div class="stat">
         <div class="stat-label">Server layers</div>
@@ -295,8 +295,9 @@
     </div>
     <div class="about-grid">
       <div class="about-text">
-        <p>I manage <strong>on-premise, dedicated, and Google Cloud Platform</strong> infrastructure for Universitas Sains Indonesia — everything from the Ubuntu/Nginx stack running the Moodle LMS to the MikroTik and UniFi routers connecting two campus sites.</p>
-        <p>Day to day that means <strong>full-access server administration</strong>, reverse proxy setup to stretch a limited pool of public IPs, Zabbix monitoring so I know about problems before users report them, and locking things down — including remediating a real intrusion on a production server.</p>
+        <p>I manage <strong>on-premise Proxmox, dedicated, and Google Cloud Platform</strong> infrastructure for Universitas Sains Indonesia — everything from the Ubuntu/Nginx stack running the Moodle LMS to the MikroTik and UniFi routers connecting two campus sites.</p>
+        <p>Day to day that means <strong>full-access server administration</strong>, reverse proxy setup to stretch a limited pool of public IPs, Zabbix monitoring so I know about problems before users report them, and locking things down — including investigating and cleaning up real intrusions on production and virtualization hosts.</p>
+        <p>Recently I've been rebuilding the campus <strong>Zimbra mail platform</strong> from a clean install for roughly 1,800 student accounts, and writing the server documentation that makes the whole environment maintainable by someone other than me.</p>
         <p>I'm a CS graduate (GPA 3.75) working through a structured six-phase DevOps roadmap — Linux and networking are done, Docker is in progress — with the goal of moving from keeping systems alive to automating how they're built.</p>
       </div>
       <div class="topo">
@@ -304,9 +305,10 @@
         <div class="topo-row"><span class="dot pulse"></span><span class="label">Campus Site A</span><span class="meta mono">MikroTik + UDM</span></div>
         <div class="topo-row"><span class="dot pulse"></span><span class="label">Campus Site B</span><span class="meta mono">MikroTik + UDM</span></div>
         <div class="topo-row"><span class="dot pulse"></span><span class="label">Reverse Proxy</span><span class="meta mono">Nginx</span></div>
-        <div class="topo-row"><span class="dot pulse"></span><span class="label">On-Premise Servers</span><span class="meta mono">Ubuntu</span></div>
+        <div class="topo-row"><span class="dot pulse"></span><span class="label">Virtualization</span><span class="meta mono">Proxmox VE · 2 nodes</span></div>
+        <div class="topo-row"><span class="dot pulse"></span><span class="label">Campus Mail</span><span class="meta mono">Zimbra ZCS</span></div>
         <div class="topo-row"><span class="dot pulse"></span><span class="label">Dedicated Servers</span><span class="meta mono">Ubuntu</span></div>
-        <div class="topo-row"><span class="dot pulse"></span><span class="label">GCP Cloud</span><span class="meta mono">brave-sonar-460600</span></div>
+        <div class="topo-row"><span class="dot pulse"></span><span class="label">GCP Cloud</span><span class="meta mono">Compute Engine</span></div>
         <div class="topo-row"><span class="dot"></span><span class="label">Monitoring</span><span class="meta mono">Zabbix</span></div>
       </div>
     </div>
@@ -326,11 +328,14 @@
       </div>
       <div class="job-org">Universitas Sains Indonesia · Cibitung, Bekasi</div>
       <ul class="job-list">
-        <li>Administer on-premise, dedicated, and GCP cloud servers with full access for configuration, maintenance, and security</li>
+        <li>Administer Proxmox VE, dedicated, and GCP cloud servers with full access for configuration, maintenance, and security</li>
+        <li>Commissioned a second Proxmox node (HPE DL380 Gen10, ZFS RAID1) and migrated VMs between nodes via backup/restore</li>
         <li>Manage multi-site network across 2 campuses (MikroTik, UniFi Dream Machine) and reverse proxy for public IP efficiency</li>
-        <li>Monitor infrastructure health with Zabbix and resolve incidents before they become outages</li>
-        <li>Detected and remediated an active server compromise — reverse shell, SSH backdoor, and cron persistence</li>
-        <li>Run Moodle LMS, osTicket helpdesk, and academic system integrations (SIAKAD, PDDikti Feeder) end to end</li>
+        <li>Monitor infrastructure health with Zabbix — extending it to the Proxmox hosts and mail platform with separate infrastructure and service dashboards</li>
+        <li>Investigated and remediated multiple server compromises — reverse shell, SSH backdoor, cron persistence, and rootkit/proxyjacking malware — then hardened access and rotated credentials</li>
+        <li>Rebuilding campus mail on a fresh Zimbra ZCS deployment for ~1,800 student accounts, alongside Google Workspace for main staff and lecturer mail</li>
+        <li>Run Moodle LMS (Moodle 5), osTicket helpdesk, EPrints repository, and academic system integrations (SIAKAD, PDDikti Feeder) end to end</li>
+        <li>Wrote server documentation covering the Proxmox hosts, VMs, and GCP infrastructure</li>
       </ul>
     </div>
 
@@ -373,8 +378,35 @@
           <div class="proj-name">Production Incident Response</div>
           <div class="proj-tag security">security</div>
         </div>
-        <div class="proj-desc">Investigated and remediated a confirmed compromise on a production GCP server — reverse shell, SSH backdoor, cron persistence, and webshells — then hardened access and rotated credentials.</div>
-        <div class="proj-stack"><span>GCP</span><span>Linux</span><span>Incident Response</span></div>
+        <div class="proj-desc">Investigated and remediated confirmed compromises across a GCP production server and the campus virtualization hosts — reverse shell, SSH backdoor, cron persistence, webshells, rootkit and proxyjacking malware — then hardened access and rotated credentials.</div>
+        <div class="proj-stack"><span>GCP</span><span>Proxmox</span><span>Linux</span><span>Incident Response</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-name">Campus Mail Rebuild (Zimbra)</div>
+          <div class="proj-tag">infrastructure</div>
+        </div>
+        <div class="proj-desc">Rebuilding campus mail as a fresh Zimbra ZCS VM on a Proxmox node, sized for ~1,800 student mailboxes at 1 GB each, with SSH key-only access and Zabbix monitoring.</div>
+        <div class="proj-stack"><span>Zimbra</span><span>Proxmox</span><span>Zabbix</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-name">Proxmox Expansion &amp; Documentation</div>
+          <div class="proj-tag">infrastructure</div>
+        </div>
+        <div class="proj-desc">Brought a new HPE DL380 Gen10 online as a second Proxmox node on a matching version, migrated VMs by backup/restore, and documented both hosts and the GCP VMs end to end.</div>
+        <div class="proj-stack"><span>Proxmox VE</span><span>ZFS</span><span>LVM-thin</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-name">Unified Zabbix Monitoring</div>
+          <div class="proj-tag">observability</div>
+        </div>
+        <div class="proj-desc">Extended a single Zabbix server to cover the Proxmox hosts and mail platform, with separate dashboards for infrastructure and service/application health.</div>
+        <div class="proj-stack"><span>Zabbix</span><span>Nginx</span><span>Proxmox</span></div>
       </div>
 
       <div class="proj-card">
@@ -437,7 +469,8 @@
       <div>
         <div class="skill-group-title">Server &amp; OS</div>
         <div class="skill-item"><span class="dot"></span>Ubuntu Server (Linux)</div>
-        <div class="skill-item"><span class="dot"></span>Nginx</div>
+        <div class="skill-item"><span class="dot"></span>Proxmox VE &amp; ZFS</div>
+        <div class="skill-item"><span class="dot"></span>Nginx / Apache</div>
         <div class="skill-item"><span class="dot"></span>PHP-FPM (multi-version)</div>
         <div class="skill-item"><span class="dot"></span>MariaDB / MySQL</div>
         <div class="skill-item"><span class="dot"></span>Docker</div>
@@ -449,13 +482,15 @@
         <div class="skill-item"><span class="dot"></span>On-premise &amp; dedicated servers</div>
         <div class="skill-item"><span class="dot"></span>Reverse proxy</div>
         <div class="skill-item"><span class="dot"></span>MikroTik / UniFi (UDM)</div>
-        <div class="skill-item"><span class="dot"></span>Domain, DNS &amp; SSL/TLS</div>
+        <div class="skill-item"><span class="dot"></span>Domain, DNS (Cloudflare) &amp; SSL/TLS</div>
         <div class="skill-item"><span class="dot"></span>Zabbix monitoring</div>
+        <div class="skill-item"><span class="dot"></span>Incident response &amp; hardening</div>
       </div>
       <div>
         <div class="skill-group-title">Platforms &amp; Dev</div>
         <div class="skill-item"><span class="dot"></span>Moodle LMS</div>
-        <div class="skill-item"><span class="dot"></span>osTicket</div>
+        <div class="skill-item"><span class="dot"></span>Zimbra &amp; Google Workspace</div>
+        <div class="skill-item"><span class="dot"></span>osTicket / EPrints</div>
         <div class="skill-item"><span class="dot"></span>SIAKAD / PDDikti Feeder</div>
         <div class="skill-item"><span class="dot"></span>Git</div>
         <div class="skill-item"><span class="dot"></span>PHP, Python, JavaScript</div>
